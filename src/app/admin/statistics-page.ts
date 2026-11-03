@@ -23,6 +23,7 @@ export class StatisticsPageComponent implements AfterViewInit, OnDestroy {
     appliedFrom=this.from; appliedTo=this.to;
     selectedItem=''; allItems:StatisticsItem[]=[]; private allRows:StatisticsRow[]=[]; private catalog:StatisticsCatalogItem[]=[];
     result=summarizeStatistics([],this.from,this.to);
+    activeDay:number|null=null;
     readonly change=percentChange;
     ngAfterViewInit() {
         this.api=createGrid<StatisticsItem>(this.grid.nativeElement,{
@@ -62,6 +63,7 @@ export class StatisticsPageComponent implements AfterViewInit, OnDestroy {
         finally{if(request===this.request){this.loading=false;this.changeDetector.markForCheck();}}
     }
     applySelection(){
+        this.activeDay=null;
         const rows=this.selectedItem ? this.allRows.filter(row=>`${row.type}:${row.id}`===this.selectedItem) : this.allRows;
         const catalog=this.selectedItem ? this.catalog.filter(item=>`${item.type}:${item.id}`===this.selectedItem) : this.catalog;
         this.result=summarizeStatistics(rows,this.appliedFrom,this.appliedTo,catalog);
@@ -71,5 +73,20 @@ export class StatisticsPageComponent implements AfterViewInit, OnDestroy {
         const days=this.result.days, max=Math.max(1,...days.flatMap(d=>[d.views,d.clicks,d.whatsapp]));
         return days.map((day,i)=>`${10+(days.length===1?390:i*780/(days.length-1))},${180-day[key]*155/max}`).join(' ');
     }
+    chartPosition(index:number) { return this.result.days.length===1 ? 400 : 10+index*780/(this.result.days.length-1); }
+    selectChartDay(event:PointerEvent) {
+        const bounds=(event.currentTarget as HTMLElement).getBoundingClientRect();
+        if(!bounds.width || !this.result.days.length) return;
+        const x=Math.max(10,Math.min(790,(event.clientX-bounds.left)*800/bounds.width));
+        this.activeDay=this.result.days.length===1 ? 0 : Math.round((x-10)*(this.result.days.length-1)/780);
+    }
+    leaveChart(event:PointerEvent) { if(event.pointerType==='mouse') this.activeDay=null; }
+    chartKey(event:KeyboardEvent) {
+        if(event.key==='Escape'){this.activeDay=null;return;}
+        if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+        event.preventDefault();
+        this.activeDay=Math.max(0,Math.min(this.result.days.length-1,(this.activeDay ?? (event.key==='ArrowRight' ? -1 : this.result.days.length))+(event.key==='ArrowRight' ? 1 : -1)));
+    }
+    fullLabel(day:string){ return new Date(day+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'}); }
     label(day:string){ return new Date(day+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'}); }
 }
