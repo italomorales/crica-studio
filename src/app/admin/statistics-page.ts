@@ -70,9 +70,11 @@ export class StatisticsPageComponent implements AfterViewInit, OnDestroy {
         this.api?.setGridOption('rowData',this.result.items);
     }
     points(key:'views'|'clicks'|'whatsapp') {
-        const days=this.result.days, max=Math.max(1,...days.flatMap(d=>[d.views,d.clicks,d.whatsapp]));
+        const days=this.result.days, max=this.chartMaximum();
         return days.map((day,i)=>`${10+(days.length===1?390:i*780/(days.length-1))},${180-day[key]*155/max}`).join(' ');
     }
+    chartMaximum() { return Math.max(3,Math.ceil(Math.max(0,...this.result.days.flatMap(d=>[d.views,d.clicks,d.whatsapp]))/3)*3); }
+    chartTicks() { const step=this.chartMaximum()/3; return [step*3,step*2,step,0]; }
     chartPosition(index:number) { return this.result.days.length===1 ? 400 : 10+index*780/(this.result.days.length-1); }
     selectChartDay(event:PointerEvent) {
         const bounds=(event.currentTarget as HTMLElement).getBoundingClientRect();

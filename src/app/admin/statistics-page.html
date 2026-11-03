@@ -20,24 +20,31 @@
         </section>
         <section class="statistics-chart" aria-labelledby="statistics-chart-title">
             <div class="statistics-chart-heading"><div><h2 id="statistics-chart-title">Evolução por dia</h2><p>Os dados seguem o horário de Brasília.</p></div><div class="statistics-legend"><span class="views">Visualizações</span><span class="clicks">Cliques</span><span class="whatsapp">WhatsApp</span></div></div>
+            <div class="statistics-graph">
+            <div class="statistics-y-axis" aria-hidden="true">@for(tick of chartTicks(); track $index){<span [style.top.%]="12.5 + $index * (155 / 3 / 200 * 100)">{{tick.toLocaleString('pt-BR')}}</span>}</div>
             <div class="statistics-plot" tabindex="0" aria-label="Gráfico diário. Use as setas para consultar cada dia." (pointermove)="selectChartDay($event)" (pointerdown)="selectChartDay($event)" (pointerleave)="leaveChart($event)" (keydown)="chartKey($event)" (blur)="activeDay = null">
             <svg viewBox="0 0 800 200" preserveAspectRatio="none" role="img" aria-label="Evolução diária de visualizações, cliques e WhatsApp no período selecionado">
-                <path d="M10 25H790 M10 77H790 M10 129H790 M10 180H790" class="statistics-guides" />
+                <path d="M10 25H790 M10 76.667H790 M10 128.333H790 M10 180H790" class="statistics-guides" />
                 <polyline [attr.points]="points('views')" class="statistics-line views" />
                 <polyline [attr.points]="points('clicks')" class="statistics-line clicks" />
                 <polyline [attr.points]="points('whatsapp')" class="statistics-line whatsapp" />
                 @if(activeDay !== null){<line [attr.x1]="chartPosition(activeDay)" [attr.x2]="chartPosition(activeDay)" y1="25" y2="180" class="statistics-chart-cursor" />}
             </svg>
+            </div>
+            </div>
+            <div class="statistics-axis"><span>{{label(appliedFrom)}}</span><span>{{label(appliedTo)}}</span></div>
+            <div class="statistics-tooltip-area" aria-live="polite">
             @if(activeDay !== null && result.days[activeDay]; as day){
-                <div class="statistics-tooltip" [style.--tooltip-position]="chartPosition(activeDay) / 8 + '%'" role="status">
+                <div class="statistics-tooltip">
                     <strong>{{fullLabel(day.day)}}</strong>
                     <span>Visualizações <b>{{day.views}}</b></span>
                     <span>Cliques <b>{{day.clicks}}</b></span>
                     <span>WhatsApp <b>{{day.whatsapp}}</b></span>
                 </div>
+            } @else {
+                <p>Passe o mouse ou toque no gráfico para ver os números de cada dia.</p>
             }
             </div>
-            <div class="statistics-axis"><span>{{label(appliedFrom)}}</span><span>{{label(appliedTo)}}</span></div>
             <details class="statistics-daily"><summary>Ver números por dia</summary><div class="statistics-daily-scroll"><table><thead><tr><th>Data</th><th>Visualizações</th><th>Cliques</th><th>WhatsApp</th></tr></thead><tbody>@for(day of result.days; track day.day){<tr><td>{{label(day.day)}}</td><td>{{day.views}}</td><td>{{day.clicks}}</td><td>{{day.whatsapp}}</td></tr>}</tbody></table></div></details>
         </section>
         <section class="statistics-table" aria-labelledby="statistics-table-title">

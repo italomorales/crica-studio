@@ -20,16 +20,21 @@
 .statistics-legend { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:#607086; }
 .statistics-legend span:before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:#0255a5; }
 .statistics-legend .clicks:before { background:#38a1ee; }.statistics-legend .whatsapp:before { background:#31a875; }
-.statistics-plot { position:relative; margin-top:24px; touch-action:pan-y; outline-offset:4px; }
+.statistics-graph { display:grid; grid-template-columns:48px minmax(0,1fr); margin-top:24px; }
+.statistics-y-axis { position:relative; color:#728196; font-size:12px; font-variant-numeric:tabular-nums; }
+.statistics-y-axis span { position:absolute; right:10px; transform:translateY(-50%); }
+.statistics-plot { min-width:0; touch-action:pan-y; outline-offset:4px; }
 .statistics-chart svg { display:block; width:100%; height:220px; overflow:visible; }
 .statistics-chart-cursor { stroke:#9cb4cd; stroke-width:1; stroke-dasharray:4 4; vector-effect:non-scaling-stroke; }
-.statistics-tooltip { position:absolute; z-index:1; top:4px; left:clamp(95px,var(--tooltip-position),calc(100% - 95px)); transform:translateX(-50%); box-sizing:border-box; width:190px; padding:12px 14px; border:1px solid #e3eaf2; border-radius:12px; background:#fff; box-shadow:0 8px 24px #17243a20; color:#56667a; font-size:12px; pointer-events:none; }
-.statistics-tooltip strong { display:block; color:#17243a; margin-bottom:8px; }
-.statistics-tooltip span { display:flex; justify-content:space-between; gap:12px; line-height:1.7; }
+.statistics-tooltip-area { min-height:68px; margin:14px 0 0 48px; }
+.statistics-tooltip-area p { padding:12px 0; font-size:12px; }
+.statistics-tooltip { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; padding:12px 14px; border:1px solid #e3eaf2; border-radius:12px; background:#f7faff; color:#56667a; font-size:12px; }
+.statistics-tooltip strong { color:#17243a; }
+.statistics-tooltip span { display:flex; gap:6px; line-height:1.7; }
 .statistics-tooltip b { color:#17243a; }
 .statistics-guides { fill:none; stroke:#e9eef4; stroke-width:1; }.statistics-line { fill:none; stroke:#0255a5; stroke-width:3; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
 .statistics-line.clicks { stroke:#38a1ee; }.statistics-line.whatsapp { stroke:#31a875; }
-.statistics-axis { display:flex; justify-content:space-between; color:#728196; font-size:12px; }
+.statistics-axis { display:flex; justify-content:space-between; margin-left:48px; color:#728196; font-size:12px; }
 .statistics-daily { margin-top:24px; color:#0255a5; font-size:13px; }.statistics-daily summary { cursor:pointer; font-weight:600; }
 .statistics-daily-scroll { overflow:auto; max-height:320px; margin-top:12px; }.statistics-daily table { width:100%; border-collapse:collapse; color:#4c5d71; text-align:left; }.statistics-daily th,.statistics-daily td { padding:9px 12px; border-bottom:1px solid #edf1f5; }
 .statistics-table-heading { margin-bottom:20px; }.statistics-table .catalog-grid { min-height:320px; }
