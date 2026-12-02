@@ -7,6 +7,7 @@ import type { Product } from '../data/models';
 import { productPath } from './product-url';
 import { publicSiteUrl } from './site-market';
 import { siteTitle } from './seo-title';
+import { blogArticleUrl } from './blog-seo-url';
 
 const SITE_URL = publicSiteUrl();
 
@@ -85,7 +86,7 @@ export class SeoService {
                 const link = document.createElement('link');
                 link.rel = 'alternate';
                 link.hreflang = locale;
-                link.href = SITE_URL + '/blog/' + locale + '/' + v.slug;
+                link.href = blogArticleUrl('/blog/' + locale + '/' + v.slug, SITE_URL);
                 link.dataset['blogAlternate'] = 'true';
                 document.head.append(link);
             }
@@ -98,7 +99,7 @@ export class SeoService {
                 '@context': 'https://schema.org',
                 '@type': 'Article',
                 ...schema,
-                mainEntityOfPage: SITE_URL + path,
+                mainEntityOfPage: blogArticleUrl(path, SITE_URL),
             });
             document.head.append(script);
         }
@@ -157,7 +158,8 @@ export class SeoService {
     }
 
     private apply(page: PageSeo, image?: string) {
-        const canonical = `${SITE_URL}${page.path}`;
+        // Do not change metadata for preview URLs: they are not public articles.
+        const canonical = page.indexable === false ? SITE_URL + page.path : blogArticleUrl(page.path, SITE_URL);
         const robots = page.indexable === false ? 'noindex,nofollow' : 'index,follow';
 
         this.title.setTitle(page.title);
