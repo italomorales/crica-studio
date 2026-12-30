@@ -3,7 +3,10 @@
         <a [routerLink]="homePath" [attr.aria-label]="'Crica Studio — início' | translate">
             <img src="/assets/crica-studio-logo-transparent.png" alt="Crica Studio" width="140" height="51" />
         </a>
-        <p> {{ 'Ideias que ganham forma.' | translate }} </p>
+        <p>
+            {{ 'Ideias que ganham forma.' | translate }}
+            <a class="footer-credit" href="https://www.settedigital.com.br/" target="_blank" rel="noopener noreferrer">{{ 'Desenvolvido por Sette Digital' | translate }}</a>
+        </p>
         <div class="footer-socials" [attr.aria-label]="'Redes sociais da Crica Studio' | translate">
             <span class="footer-socials-title"> {{ 'Acompanhe a Crica' | translate }} </span>
             <div class="footer-socials-links">
