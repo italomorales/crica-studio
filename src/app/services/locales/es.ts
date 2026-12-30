@@ -126,6 +126,7 @@ const dictionary: Record<string, string> = {
     "Nenhuma vitrine disponível no momento.": "No hay vitrinas disponibles en este momento.",
     "Não foi possível carregar as vitrines. Tente novamente.": "No se pudieron cargar las vitrinas. Inténtalo de nuevo.",
     "Consulte preços, frete e disponibilidade na plataforma escolhida.": "Consulta los precios, el envío y la disponibilidad en la plataforma elegida.",
+    "Desenvolvido por Sette Digital": "Desarrollado por Sette Digital",
     "Ideias que ganham forma.": "Ideas que toman forma.",
     "Redes sociais da Crica Studio": "Redes sociales de Crica Studio",
     "Acompanhe a Crica": "Sigue a Crica",
